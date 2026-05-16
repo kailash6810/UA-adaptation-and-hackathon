@@ -1,0 +1,146 @@
+═══════════════════════════════════════════════════════════
+UA VALIDATOR — COMMANDS TO RUN
+═══════════════════════════════════════════════════════════
+
+📦 STEP 1: INSTALL DEPENDENCIES
+───────────────────────────────────────────────────────────
+cd ua-validator\backend
+pip install -r requirements.txt
+
+
+🚀 STEP 2: START API SERVER
+───────────────────────────────────────────────────────────
+cd ua-validator\backend
+uvicorn main:app --reload --port 8000
+
+✅ Server will run at: http://localhost:8000
+📚 API Docs available at: http://localhost:8000/docs
+
+
+🌐 STEP 3: OPEN BROWSER DEMO
+───────────────────────────────────────────────────────────
+Option A: Double-click ua-validator\frontend\index.html
+
+Option B (Recommended): 
+cd ua-validator\frontend
+python -m http.server 3000
+Then open: http://localhost:3000
+
+
+🧪 STEP 4: RUN TESTS
+───────────────────────────────────────────────────────────
+cd ua-validator\backend
+pytest tests\test_validator.py -v
+
+
+💻 STEP 5: TRY CLI COMMANDS
+───────────────────────────────────────────────────────────
+cd ua-validator\backend
+
+# Validate email
+python cli.py validate email "राम@नेपाल.नेपाल"
+
+# Validate domain
+python cli.py validate domain "नेपाल.नेपाल"
+
+# Run built-in test suite
+python cli.py test
+
+# Show examples
+python cli.py examples
+
+# Batch validation
+python cli.py batch inputs.txt
+
+
+🔧 STEP 6: TEST API WITH CURL
+───────────────────────────────────────────────────────────
+# Health check
+curl http://localhost:8000/api/health
+
+# Validate email
+curl -X POST "http://localhost:8000/api/validate/email" -H "Content-Type: application/json" -d "{\"email\": \"राम@नेपाल.नेपाल\"}"
+
+# Validate domain
+curl -X POST "http://localhost:8000/api/validate/domain" -H "Content-Type: application/json" -d "{\"domain\": \"नेपाल.नेपाल\"}"
+
+# Get examples
+curl http://localhost:8000/api/examples
+
+
+═══════════════════════════════════════════════════════════
+QUICK DEMO FOR JUDGES
+═══════════════════════════════════════════════════════════
+
+1. Start API server (Terminal 1):
+   cd ua-validator\backend
+   uvicorn main:app --reload --port 8000
+
+2. Open browser demo:
+   Open ua-validator\frontend\index.html
+
+3. In browser:
+   - Type: राम@नेपाल.नेपाल
+   - Click Validate
+   - Show script detection and Punycode
+   - Click "Run All Tests" button
+
+4. Show API docs:
+   Open: http://localhost:8000/docs
+
+5. Show CLI (Terminal 2):
+   cd ua-validator\backend
+   python cli.py test
+
+
+═══════════════════════════════════════════════════════════
+PROJECT STRUCTURE
+═══════════════════════════════════════════════════════════
+
+ua-validator/
+├── backend/
+│   ├── main.py               ← FastAPI server
+│   ├── validator.py          ← Core validation logic
+│   ├── script_detector.py    ← Script detection
+│   ├── normalizer.py         ← NFC normalization
+│   ├── error_messages.py     ← Bilingual errors
+│   ├── cli.py                ← CLI tool
+│   ├── requirements.txt      ← Dependencies
+│   ├── inputs.txt            ← Sample batch file
+│   └── tests/
+│       └── test_validator.py ← Pytest tests
+├── frontend/
+│   ├── index.html            ← Browser demo
+│   ├── style.css             ← Styling
+│   └── app.js                ← Frontend logic
+├── README.md                 ← Full documentation
+├── QUICKSTART.md             ← Quick start guide
+└── COMMANDS.txt              ← This file
+
+
+═══════════════════════════════════════════════════════════
+STANDARDS IMPLEMENTED
+═══════════════════════════════════════════════════════════
+
+✅ RFC 6531 — SMTP Extension for Internationalized Email (SMTPUTF8)
+✅ RFC 6532 — Internationalized Email Headers (EAI)
+✅ RFC 5891 — Internationalized Domain Names (IDNA2008)
+✅ UTS#46  — Unicode IDNA Compatibility Processing
+✅ UAX#15  — Unicode Normalization Forms (NFC)
+
+
+═══════════════════════════════════════════════════════════
+SCRIPTS SUPPORTED
+═══════════════════════════════════════════════════════════
+
+🇳🇵 Devanagari (Nepali)  → राम@नेपाल.नेपाल
+🇸🇦 Arabic               → مثال@مثال.إختبار
+🇨🇳 Chinese              → 用户@例子.广告
+🇷🇺 Cyrillic             → пример@пример.испытание
+🇮🇳 Tamil                → பயனர்@உதாரணம்.இந்தியா
+🌐 Latin/ASCII           → user@example.com
+
+
+═══════════════════════════════════════════════════════════
+UA ADAPTATION HACKATHON NEPAL 2026
+═══════════════════════════════════════════════════════════

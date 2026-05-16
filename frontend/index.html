@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UA Validator 🌐 — Nepal 2026</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">UA Validator 🌐</h1>
+            <p class="subtitle">Universal Acceptance — Email & Domain Validation</p>
+            <div class="badge-row">
+                <span class="badge">SMTPUTF8</span>
+                <span class="badge">EAI RFC6532</span>
+                <span class="badge">IDNA2008</span>
+                <span class="badge">UTS#46</span>
+            </div>
+        </header>
+
+        <!-- Input Section -->
+        <section class="input-section">
+            <div class="mode-toggle">
+                <button class="mode-btn active" data-mode="email">📧 Email</button>
+                <button class="mode-btn" data-mode="domain">🌐 Domain</button>
+                <button class="mode-btn" data-mode="batch">📋 Batch</button>
+            </div>
+
+            <div class="input-container" id="singleInputContainer">
+                <input 
+                    type="text" 
+                    id="validationInput" 
+                    class="input-field" 
+                    placeholder="Type email or domain in any script... e.g. राम@नेपाल.नेपाल"
+                    autocomplete="off"
+                >
+                <button id="validateBtn" class="validate-btn">Validate</button>
+            </div>
+
+            <div class="batch-container hidden" id="batchInputContainer">
+                <textarea 
+                    id="batchInput" 
+                    class="batch-textarea" 
+                    placeholder="Enter multiple emails or domains (one per line)..."
+                    rows="8"
+                ></textarea>
+                <button id="validateBatchBtn" class="validate-btn">Validate All</button>
+            </div>
+
+            <!-- Script Selector -->
+            <div class="script-selector">
+                <p class="script-label">Quick Examples:</p>
+                <div class="script-chips">
+                    <button class="script-chip" data-script="devanagari">🇳🇵 Devanagari</button>
+                    <button class="script-chip" data-script="arabic">🇸🇦 Arabic</button>
+                    <button class="script-chip" data-script="chinese">🇨🇳 Chinese</button>
+                    <button class="script-chip" data-script="cyrillic">🇷🇺 Cyrillic</button>
+                    <button class="script-chip" data-script="tamil">🇮🇳 Tamil</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Result Card -->
+        <section class="result-card hidden" id="resultCard">
+            <div class="result-header">
+                <div class="result-icon" id="resultIcon">✅</div>
+                <div class="result-status" id="resultStatus">VALID EMAIL</div>
+            </div>
+
+            <div class="result-script" id="resultScript">
+                <span class="script-emoji">🇳🇵</span>
+                <span class="script-name">Devanagari</span>
+            </div>
+
+            <div class="result-grid" id="resultGrid">
+                <!-- Populated by JavaScript -->
+            </div>
+
+            <div class="error-box hidden" id="errorBox">
+                <div class="error-title">❌ Validation Error</div>
+                <div class="error-content" id="errorContent"></div>
+            </div>
+        </section>
+
+        <!-- Batch Results -->
+        <section class="batch-results hidden" id="batchResults">
+            <div class="batch-summary" id="batchSummary"></div>
+            <div class="batch-table-container">
+                <table class="batch-table">
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>Type</th>
+                            <th>Input</th>
+                            <th>Result</th>
+                        </tr>
+                    </thead>
+                    <tbody id="batchTableBody">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Test Suite Panel -->
+        <section class="test-suite">
+            <h2 class="section-title">Test Suite</h2>
+            <button id="runTestsBtn" class="run-tests-btn">▶ Run All Tests</button>
+            
+            <div class="test-summary hidden" id="testSummary"></div>
+            
+            <div class="test-table-container">
+                <table class="test-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Input</th>
+                            <th>Type</th>
+                            <th>Expected</th>
+                            <th>Result</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="testTableBody">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p class="footer-text">UA Adaptation Hackathon Nepal 2026</p>
+            <p class="footer-powered">Powered by ICANN · UNESCO · CAN Federation</p>
+            <div class="footer-badges">
+                <span class="footer-badge">RFC 6531</span>
+                <span class="footer-badge">RFC 6532</span>
+                <span class="footer-badge">RFC 5891</span>
+                <span class="footer-badge">UTS#46</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
